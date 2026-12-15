@@ -1,0 +1,35 @@
+{
+  "cfg": {
+    "name": "Decolors Party",
+    "tag": "Decoración con globos para fiestas y eventos",
+    "wa": "526670000000",
+    "ig": "https://www.instagram.com/decolors_party",
+    "fb": "",
+    "tt": "",
+    "owner": "Tu nombre",
+    "ownerBio": "Cuéntales aquí cómo empezó tu negocio y qué te apasiona de decorar celebraciones. Puedes editar este texto desde el panel de administración.",
+    "heroImg": "",
+    "aboutImg": ""
+  },
+  "why": [
+    { "e": "💛", "t": "Atención personalizada de principio a fin" },
+    { "e": "💎", "t": "Materiales y globos de primera calidad" },
+    { "e": "🎨", "t": "Diseños a tu medida: tema, colores y estilo" },
+    { "e": "⏰", "t": "Puntualidad en montaje y entrega" }
+  ],
+  "cats": [
+    { "id": "graduacion", "name": "Graduación", "emoji": "🎓" },
+    { "id": "baby", "name": "Baby Shower", "emoji": "🍼" },
+    { "id": "cumple", "name": "Cumpleaños", "emoji": "🎂" },
+    { "id": "boda", "name": "Bodas y XV años", "emoji": "💐" }
+  ],
+  "items": [
+    { "id": "a1", "cat": "graduacion", "name": "Arco de globos graduación", "desc": "Arco orgánico con los colores de la generación, número del año y detalles de toga.", "price": 1800, "active": true, "imgs": [] },
+    { "id": "a2", "cat": "graduacion", "name": "Mesa de dulces graduación", "desc": "Mesa temática con mantel, letrero, dulces y pastel decorativo.", "price": 2600, "active": true, "imgs": [] },
+    { "id": "b1", "cat": "baby", "name": "Baby Shower clásico", "desc": "Arco de globos, letrero de bienvenida y centros de mesa en tonos pastel.", "price": 2200, "active": true, "imgs": [] },
+    { "id": "b2", "cat": "baby", "name": "Revelación de género", "desc": "Globos sorpresa, escenografía y fondo para fotos.", "price": 1500, "active": true, "imgs": [] },
+    { "id": "c1", "cat": "cumple", "name": "Cumpleaños infantil", "desc": "Tema a elegir: arco, backdrop, globos y mesa principal.", "price": 1900, "active": true, "imgs": [] },
+    { "id": "c2", "cat": "cumple", "name": "Cumpleaños adulto minimalista", "desc": "Globos en tonos metálicos, letrero y fondo para fotos.", "price": 1600, "active": true, "imgs": [] },
+    { "id": "d1", "cat": "boda", "name": "Arco floral y globos XV años", "desc": "Entrada decorada, mesa principal y detalles personalizados.", "price": 3200, "active": true, "imgs": [] }
+  ]
+}

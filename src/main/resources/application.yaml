@@ -1,23 +1,38 @@
+# Perfil de DESARROLLO LOCAL: ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+# Requiere: docker compose up -d   (PostgreSQL + MinIO como S3 local)
+# Estos valores son SOLO para tu máquina; no los reutilices en ningún ambiente compartido.
 spring:
-  application:
-    name: catalogo-auth
-
   datasource:
-    url: jdbc:postgresql://localhost:5432/db_catalogo
-    username:    
-    password: 
-    driver-class-name: org.postgresql.Driver
-
+    url: jdbc:postgresql://localhost:5432/db_platform_core
+    username: admin
+    password: admin
   jpa:
-      hibernate:
-        ddl-auto: update
-      show-sql: true
-      properties:
-        hibernate:
-          format_sql: true
-          dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: update
 
 security:
   jwt:
-    secret: ${SECURITY_JWT_SECRET:1+YozPYdmXJzUj/8jgI2RIqIarJuTGoLWCjqn+RoIJ2wB2lymyz7AeM94118YsCU}
-    expiration-minutes: 60
+    secret: 1Sp95weHYsnX2UDrlywPq1UlZbJxRofTK6saFjoRBE9QkxvuG7O53rVA1ISxT6jp
+
+app:
+  registration:
+    enabled: true          # en local se permite auto-registro para probar rápido
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:4200,http://localhost:5173,http://localhost:5174
+  bootstrap-admin:
+    username: admin
+    password: Admin12345!
+    email: admin@local.test
+  storage:
+    s3:
+      bucket: catalogo-dev
+      region: us-east-1
+      endpoint: http://localhost:9000
+      path-style: true
+      access-key: minioadmin
+      secret-key: minioadmin
+
+logging:
+  level:
+    com.norinti: DEBUG

@@ -28,3 +28,5 @@ replay_pid*
 target/*
 
 src/main/resources/META-INF/*
+
+src/main/resources/application*
