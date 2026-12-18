@@ -16,7 +16,7 @@ public interface UserService {
     Optional<User> findByUsername(String username);
 
     /** @param tenantId si no es null, solo los usuarios de ese cliente; si es null, todos (uso exclusivo de ADMIN) */
-    Page<User> findAll(Long tenantId, Pageable pageable);
+    Page<User> findAll(String tenantId, Pageable pageable);
 
     /** @param actingUserId admin que ejecuta el cambio (para impedir que se auto-bloquee) */
     User update(Long id, UpdateUserCommand command, Long actingUserId);

@@ -50,11 +50,11 @@ public class UserController {
     /** Listado de usuarios de todos los clientes; filtra con ?tenantId=. */
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public PageResponse<UserResponse> list(@RequestParam(required = false) Long tenantId,
+    public PageResponse<UserResponse> list(@RequestParam(required = false) String tenantCode,
                                            @RequestParam(defaultValue = "0") int page,
                                            @RequestParam(defaultValue = "20") int size) {
         var pageable = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 100), Sort.by("id"));
-        return PageResponse.from(userService.findAll(tenantId, pageable).map(UserResponse::from));
+        return PageResponse.from(userService.findAll(tenantCode, pageable).map(UserResponse::from));
     }
 
     @GetMapping("/{id}")

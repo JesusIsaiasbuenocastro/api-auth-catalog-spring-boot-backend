@@ -17,6 +17,7 @@ import com.norinti.spring.app.catalogo.shared.exception.BusinessRuleException;
 import com.norinti.spring.app.catalogo.shared.exception.ConflictException;
 import com.norinti.spring.app.catalogo.shared.exception.ResourceNotFoundException;
 import com.norinti.spring.app.catalogo.tenant.application.TenantService;
+import com.norinti.spring.app.catalogo.tenant.application.TenantView;
 import com.norinti.spring.app.catalogo.user.domain.User;
 import com.norinti.spring.app.catalogo.user.domain.UserRepository;
 
@@ -84,8 +85,20 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<User> findAll(Long tenantId, Pageable pageable) {
-        return tenantId == null ? userRepository.findAll(pageable) : userRepository.findByTenantId(tenantId, pageable);
+    public Page<User> findAll(String tenantCode, Pageable pageable) {
+        Page<User> pageUsers;
+        if(tenantCode == null){
+            pageUsers = userRepository.findAll(pageable);
+        }else{
+            Optional<TenantView> tenant = tenantService.findByCode(tenantCode);
+            if(tenant.isEmpty()){
+               throw new ResourceNotFoundException("Cliente (tenant) no encontrado.") ;
+            }
+            pageUsers = userRepository.findByTenantId(tenant.get().id() , pageable);
+            
+        }
+
+        return pageUsers; 
     }
 
     @Override
