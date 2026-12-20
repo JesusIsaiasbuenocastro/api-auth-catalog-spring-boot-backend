@@ -76,7 +76,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(allowedOrigins.stream().map(String::trim).filter(s -> !s.isEmpty()).toList());
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "X-Request-Id", "If-Match"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "X-Request-Id", "If-Match","X-Tenant-Code"));
         config.setExposedHeaders(List.of(RequestLoggingFilter.REQUEST_ID_HEADER, "ETag"));
         config.setAllowCredentials(false); // usamos Bearer token, no cookies
         config.setMaxAge(3600L);

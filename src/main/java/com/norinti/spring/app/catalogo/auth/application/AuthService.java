@@ -57,7 +57,12 @@ public class AuthService {
         this.dummyHash = passwordEncoder.encode("dummy-password-for-timing");
     }
 
-    public LoginResponse login(LoginRequest request) {
+    public LoginResponse login(LoginRequest request, String tenantCode) {
+
+        if(tenantCode.isEmpty()){
+            throw new ApiException(HttpStatus.FORBIDDEN, "NO_TENANT_CODE", "Required header 'X-Tenant-Code' is not present.");
+        }
+
         User user = userService.findByUsername(request.username()).orElse(null);
 
         // Mismo mensaje y mismo costo (BCrypt) exista o no el usuario: evita enumerar cuentas.
@@ -77,6 +82,13 @@ public class AuthService {
         if (!tenant.enabled()) {
             log.warn("Login rechazado: tenant deshabilitado id={} user={}", tenant.id(), user.getId());
             throw tenantDisabled();
+        }
+
+        //Validacion del tenenat pertenezca al mismo usuario
+        if(!tenant.code().equals(tenantCode) ){
+            log.warn("El username='{}' no pertenece a este tenant", sanitize(request.username()));
+            throw new InvalidCredentialsException();
+
         }
 
         Issued refresh = refreshTokens.issueNewFamily(user.getId(), user.getTenantId());
